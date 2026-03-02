@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIP Private Casino</title>
+
+<style>
+body {
+    margin:0;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background: radial-gradient(circle at top, #1a1a1a, #000);
+    font-family: 'Georgia', serif;
+    color:#d4af37;
+    text-align:center;
+}
+
+h1 {
+    font-size:32px;
+    letter-spacing:3px;
+    margin-bottom:40px;
+}
+
+.slot-container {
+    display:flex;
+    gap:25px;
+    margin-bottom:40px;
+}
+
+.reel {
+    width:110px;
+    height:110px;
+    background:linear-gradient(145deg,#111,#000);
+    border:2px solid #d4af37;
+    border-radius:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:65px;
+    box-shadow:0 0 25px rgba(212,175,55,0.5);
+}
+
+button {
+    padding:15px 45px;
+    font-size:18px;
+    background:linear-gradient(45deg,#d4af37,#b8860b);
+    color:black;
+    border:none;
+    border-radius:40px;
+    cursor:pointer;
+    font-weight:bold;
+    letter-spacing:1px;
+    box-shadow:0 0 20px rgba(212,175,55,0.6);
+}
+
+button:hover {
+    transform:scale(1.05);
+}
+
+#message {
+    margin-top:30px;
+    font-size:20px;
+    max-width:400px;
+}
+
+#claimBtn {
+    display:none;
+    margin-top:20px;
+}
+</style>
+</head>
+<body>
+
+<h1>PRIVATE VIP CASINO</h1>
+
+<div class="slot-container">
+    <div class="reel" id="r1">🔥</div>
+    <div class="reel" id="r2">🍑</div>
+    <div class="reel" id="r3">💦</div>
+</div>
+
+<button id="spinBtn" onclick="spin()">SPIN</button>
+
+<div id="message"></div>
+
+<button id="claimBtn" onclick="claimPrize()">CLAIM PRIZE</button>
+
+<script>
+
+// 🎯 Weighted results (más probabilidad para premios top)
+const weightedResults = [
+    "🍑💦🔥","🍑💦🔥","🍑💦🔥","🍑💦🔥","🍑💦🔥",
+    "🔥🍑💦","🔥🍑💦","🔥🍑💦","🔥🍑💦",
+    "💦🔥🍑","💦🔥🍑","💦🔥🍑","💦🔥🍑",
+    "🔥🔥🔥",
+    "💦💦💦",
+    "🍑🍑🍑",
+    "🔥💦🍑",
+    "💦🍑🔥",
+    "🍑🔥💦"
+];
+
+const prizes = {
+    "🔥🔥🔥":"SEXTING",
+    "💦💦💦":"VIDEOPUSSYDILDO",
+    "🍑🍑🍑":"VIDEOANALDILDO",
+    "🔥💦🍑":"10 PHOTOS",
+    "💦🍑🔥":"AUDIODRATE",
+    "🍑🔥💦":"50% DISCOUNT",
+    "🍑💦🔥":"10 GIFTS",
+    "🔥🍑💦":"$500 CONTENT",
+    "💦🔥🍑":"$300 CONTENT"
+};
+
+let hasPlayed = false;
+
+function spin(){
+
+    if(hasPlayed) return;
+    hasPlayed = true;
+
+    const spinBtn = document.getElementById("spinBtn");
+    spinBtn.disabled = true;
+
+    const r1 = document.getElementById("r1");
+    const r2 = document.getElementById("r2");
+    const r3 = document.getElementById("r3");
+    const message = document.getElementById("message");
+
+    let result = weightedResults[Math.floor(Math.random()*weightedResults.length)];
+
+    // Animación elegante antes de mostrar resultado final
+    let count = 0;
+    let animation = setInterval(()=>{
+        r1.innerText = ["🔥","🍑","💦"][Math.floor(Math.random()*3)];
+        r2.innerText = ["🔥","🍑","💦"][Math.floor(Math.random()*3)];
+        r3.innerText = ["🔥","🍑","💦"][Math.floor(Math.random()*3)];
+        count++;
+
+        if(count > 15){
+            clearInterval(animation);
+
+            r1.innerText = result[0];
+            r2.innerText = result[1];
+            r3.innerText = result[2];
+
+            message.innerHTML = 
+            "YOU WON: <b>" + prizes[result] + 
+            "</b><br><br>Please take a screenshot and send it to claim your prize.";
+
+            document.getElementById("claimBtn").style.display = "inline-block";
+        }
+
+    },100);
+}
+
+function claimPrize(){
+    window.location.href = "https://onlyfans.com/sophiabr0wn";
+}
+
+</script>
+
+</body>
+</html>
